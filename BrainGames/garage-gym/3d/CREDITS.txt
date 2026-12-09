@@ -1,0 +1,22 @@
+Player models
+-------------
+human_m.glb and human_f.glb are built from the MakeHuman base mesh and its
+assets, which the MakeHuman project released under CC0 1.0 (public domain):
+  - base mesh, macro targets (gender, age, muscle, weight, ethnicity), the
+    game-engine rig and its weights, the high-poly eyes with the brown eye
+    texture: from https://github.com/makehumancommunity/makehuman and
+    https://github.com/makehumancommunity/mpfb2 (the data folders).
+The build is reproducible with tools/build.mjs (Node, @gltf-transform/core and
+functions) and tools/mask.py (Python, Pillow): clone the two repositories next
+to the scripts as mpfb2/ and mh1/, run mask.py for skinmask.png, then
+  node build.mjs m out/human_m.glb
+  node build.mjs f out/human_f.glb
+Each file holds one body (young, average weight, a little above average
+muscle; men 1.75 m, women 1.60 m) with two face morphs, the rest joints, and
+cavity shading in the vertex colours. Kits, skin tone, hair and faces are
+painted at run time by the shader in players.js; skinmask.png marks the
+scalp, lips, brows and eyelids and skinmask2.png the stubble, nostrils and
+lip line, both in the body's UV space, drawn by tools/mask.py from a
+position map of the head.
+
+Three.js is loaded from the jsDelivr CDN under the MIT licence.
