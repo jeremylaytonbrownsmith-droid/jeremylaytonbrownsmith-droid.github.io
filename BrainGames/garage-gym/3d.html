@@ -17,9 +17,9 @@
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html,body{ margin:0; height:100%; background:var(--bg); color:var(--text); font:15px/1.45 Inter, system-ui, -apple-system, Segoe UI, sans-serif; overflow:hidden; overscroll-behavior:none; touch-action:manipulation; -webkit-user-select:none; user-select:none; }
 button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
-#app{ height:100%; height:var(--vh, 100%); display:grid; grid-template-columns:minmax(0, 1fr); grid-template-rows:auto auto 1fr auto; grid-template-areas:'top' 'hud' 'view' 'bot'; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+#app{ position:fixed; inset:0; display:grid; grid-template-columns:minmax(0, 1fr); grid-template-rows:auto auto 1fr auto; grid-template-areas:'top' 'hud' 'view' 'bot'; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 /* top bar */
-.top{ grid-area:top; display:flex; align-items:center; gap:10px; padding:8px 12px 4px; min-height:48px; }
+.top{ grid-area:top; display:flex; align-items:center; gap:10px; padding:6px 12px 2px; min-height:44px; }
 .top h1{ flex:1; min-width:0; font:700 18px/1 Oswald, Impact, sans-serif; letter-spacing:.04em; margin:0; display:flex; flex-direction:column; gap:3px; }
 .top h1 small{ font:600 11px/1.3 Inter, sans-serif; color:var(--muted); letter-spacing:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .top a, .top .tb{ color:var(--muted); font:600 12px Inter, sans-serif; text-decoration:none; border:1px solid rgba(255,255,255,.1); border-radius:99px; padding:0 12px; height:38px; display:inline-flex; align-items:center; background:rgba(255,255,255,.06); flex:none; white-space:nowrap; }
@@ -98,7 +98,7 @@ button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
 .rkl{ display:flex; justify-content:space-between; margin-top:6px; font-size:10.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; } .rkl span{ opacity:.35; } .rkl span.on{ opacity:.95; color:var(--yellow); }
 #sum .rk{ margin-top:8px; }
 /* under the picture: the home card, or the help line and the call buttons */
-.bottom{ grid-area:bot; padding:8px 12px 10px; display:grid; gap:8px; min-height:0; align-content:start; }
+.bottom{ grid-area:bot; padding:6px 12px 8px; display:grid; gap:6px; min-height:0; align-content:start; }
 #app.home .bottom{ overflow:auto; max-height:58vh; } #app.play #home{ display:none; } #app.home #ctl{ display:none; }
 #home{ display:grid; gap:10px; }
 .card{ padding:12px; border-radius:14px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); }
@@ -110,7 +110,7 @@ button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
 #help{ margin:0; font-size:13px; color:var(--muted); min-height:36px; }
 .key{ display:inline-flex; gap:10px; align-items:center; font-size:12px; margin-top:4px; } .key i{ display:inline-block; width:16px; height:3px; margin-right:4px; vertical-align:middle; border-radius:2px; } .key .k1{ background:#5ea0ff; } .key .k2{ background:#ffd21a; } .key .k3{ background:#fff; }
 #bot{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.b{ border:0; border-radius:14px; height:60px; font:700 20px/1.1 Oswald, Impact, sans-serif; letter-spacing:.04em; color:#fff; background:var(--panel); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.b{ border:0; border-radius:14px; height:52px; font:700 18px/1.1 Oswald, Impact, sans-serif; letter-spacing:.04em; color:#fff; background:var(--panel); display:flex; flex-direction:column; align-items:center; justify-content:center; }
 .b small{ display:block; font:700 10px Inter, sans-serif; letter-spacing:.08em; text-transform:uppercase; opacity:.85; margin-top:2px; }
 .b:disabled{ opacity:.35; } .b.flag{ background:#e0362c; } .b.on{ background:#1f9d55; } .b.go{ background:var(--yellow); color:#111; } .b.ghost{ background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); }
 .b.start{ background:var(--red); font-size:19px; height:54px; }
