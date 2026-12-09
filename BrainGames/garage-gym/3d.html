@@ -16,7 +16,9 @@
 :root{ color-scheme:dark; --bg:#0f1216; --panel:#1d2026; --line:#2e333c; --text:#eef0f3; --muted:#9aa3ad; --yellow:#ffd21a; --green:#3ddc84; --red:#ff3b3b; }
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 :root{ --sat:env(safe-area-inset-top); --sab:env(safe-area-inset-bottom); }
-html,body{ margin:0; height:100%; background:var(--bg); color:var(--text); font:15px/1.45 Inter, system-ui, -apple-system, Segoe UI, sans-serif; overflow:hidden; overscroll-behavior:none; touch-action:manipulation; -webkit-user-select:none; user-select:none; }
+html{ height:100%; }
+/* iPhone home screen app: a page no taller than the screen gets a viewport short by the status bar, with a band under the buttons. One pixel taller than the screen and the phone measures it right (the Garage Gym app does the same). */
+body{ margin:0; min-height:calc(100vh + 1px); min-height:calc(100lvh + 1px); background:var(--bg); color:var(--text); font:15px/1.45 Inter, system-ui, -apple-system, Segoe UI, sans-serif; overscroll-behavior:none; touch-action:manipulation; -webkit-user-select:none; user-select:none; }
 button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
 #app{ position:fixed; inset:0; display:grid; grid-template-columns:minmax(0, 1fr); grid-template-rows:auto auto 1fr auto; grid-template-areas:'top' 'hud' 'view' 'bot'; padding:env(safe-area-inset-top) env(safe-area-inset-right) min(env(safe-area-inset-bottom), 40px) env(safe-area-inset-left); }   /* the home indicator needs 34 px; a phone that reports more is not believed */
 /* top bar */
@@ -139,6 +141,7 @@ button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
 </style>
 </head>
 <body>
+<div id="vpfix" aria-hidden="true" style="position:fixed;top:0;left:0;width:1px;height:100vh;height:100dvh;pointer-events:none;visibility:hidden"></div>
 <div id="app" class="home">
   <div class="top"><h1 id="title">OFFSIDE TRAINER <span style="color:var(--yellow)">3D</span><small id="sub">Assistant referee simulator</small></h1><div class="tg"><button class="tgb" id="line" aria-label="Offside line" title="Offside line"></button><button class="tgb" id="snd" aria-label="Sound" title="Sound"></button></div><button class="tb" id="x" aria-label="Close">✕ Quit set</button></div>
   <div id="ofHud"></div>
