@@ -1,5 +1,5 @@
 // Garage Gym offline cache. Network first so updates show up, cache as fallback.
-const CACHE = 'garage-gym-v127';
+const CACHE = 'garage-gym-v128';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './3d.html', './3d/engine.js', './3d/app.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
