@@ -142,8 +142,9 @@ button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
 .card{ padding:12px; border-radius:14px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); }
 .kicker{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--yellow); font-weight:700; } .kicker.red{ color:var(--red); }
 .blurb{ margin:0; font-size:13px; color:var(--muted); } .tbest{ font-size:13px; color:#ffb3b3; } .tbest b{ color:#fff; }
-.lvl-row{ display:flex; align-items:center; gap:12px; } .lvl{ flex:1; display:grid; grid-template-columns:repeat(3,1fr); background:#1a1d22; border:1px solid var(--line); border-radius:12px; padding:3px; gap:3px; } .lvl.two{ grid-template-columns:1fr 1fr; grid-column:1/-1; }
-.lvl button{ background:none; border:0; color:var(--muted); font-weight:700; font-size:14px; padding:9px 0; border-radius:9px; } .lvl button.on{ background:#2b313b; color:var(--yellow); }
+.lvl-row{ display:flex; align-items:center; gap:12px; } .lvl-row .kicker{ flex:none; min-width:50px; }   /* the Level and Plays tracks start on one line */
+.lvl{ flex:1; display:grid; grid-template-columns:repeat(3,1fr); background:#1a1d22; border:1px solid var(--line); border-radius:12px; padding:3px; gap:3px; } .lvl.two{ grid-template-columns:1fr 1fr; grid-column:1/-1; }
+.lvl button{ height:38px; padding:0; appearance:none; background:none; border:0; color:var(--muted); font-weight:700; font-size:14px; border-radius:9px; } .lvl button.on{ background:#2b313b; color:var(--yellow); }
 .hist{ display:flex; flex-direction:column; gap:6px; } .hist div{ display:grid; grid-template-columns:1fr auto; font-size:13px; } .hist small{ grid-column:1/-1; color:var(--muted); }
 #help{ margin:0; font-size:13px; color:var(--muted); min-height:36px; }
 @media (orientation: portrait){   /* a phone: the scenario line folds to one line so the field keeps its height; a tap opens it */
@@ -154,10 +155,10 @@ button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
 }
 .key{ display:inline-flex; gap:10px; align-items:center; font-size:12px; margin-top:4px; } .key i{ display:inline-block; width:16px; height:3px; margin-right:4px; vertical-align:middle; border-radius:2px; } .key .k1{ background:#5ea0ff; } .key .k2{ background:#ffd21a; } .key .k3{ background:#fff; }
 #bot{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.b{ border:0; border-radius:14px; height:52px; font:700 18px/1.1 Oswald, Impact, sans-serif; letter-spacing:.04em; color:#fff; background:var(--panel); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.b{ appearance:none; border:0; border-radius:14px; height:52px; font:700 18px/1.1 Oswald, Impact, sans-serif; letter-spacing:.04em; color:#fff; background:var(--panel); display:flex; flex-direction:column; align-items:center; justify-content:center; }
 .b small{ display:block; font:700 10px Inter, sans-serif; letter-spacing:.08em; text-transform:uppercase; opacity:.85; margin-top:2px; }
-.b:disabled{ opacity:.35; } .b.flag{ background:#e0362c; } .b.on{ background:#1f9d55; } .b.go{ background:var(--yellow); color:#111; } .b.ghost{ background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); }
-.b.start{ background:var(--red); font-size:19px; height:54px; }
+.b:disabled{ opacity:.35; } .b.flag{ background:#e0362c; } .b.on{ background:#1f9d55; } .b.go{ background:var(--yellow); color:#111; } .b.ghost{ background:rgba(255,255,255,.08); box-shadow:inset 0 0 0 1px rgba(255,255,255,.2); }   /* an inset ring, not a border, so a ghost button flexes to the same width as its neighbour */
+.b.start{ background:var(--red); }   /* every action button on the home panel shares the .b size (v141) */
 .rep{ grid-column:1/-1; background:none; border:0; color:var(--muted); font:500 13px Inter, sans-serif; text-decoration:underline; text-underline-offset:3px; padding:4px; } .rep:disabled{ text-decoration:none; opacity:.8; }
 #again{ position:absolute; right:10px; bottom:10px; z-index:4; background:rgba(10,12,16,.72); backdrop-filter:blur(4px); border:1px solid rgba(255,255,255,.3); color:#fff; border-radius:999px; padding:7px 14px; font:700 13px Inter, sans-serif; transition:opacity .2s; } #again:disabled{ opacity:.3; } #again[hidden]{ display:none; }
 #ctl{ display:grid; gap:8px; }
@@ -168,7 +169,7 @@ button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
   .top{ padding:6px 10px 2px; min-height:40px; flex-wrap:wrap; row-gap:6px; } .top h1{ font-size:16px; flex:1 1 100%; } .top .tg{ margin-left:auto; }   /* the title on its own row, the buttons under it on the right */
   #ofHud{ margin:4px 10px 0 4px; padding:5px 8px; gap:6px; grid-template-columns:auto 1fr auto; } #ofHud .hud-rk span{ display:none; } #ofHud .hud-pl{ font-size:11px; }
   .bottom{ align-content:end; padding:6px 10px 8px 6px; overflow:auto; } #app.home .bottom{ align-content:start; max-height:none; }
-  .b{ height:48px; font-size:17px; } .b.start{ height:48px; } #help{ font-size:12px; line-height:1.35; min-height:0; }
+  .b{ height:48px; font-size:17px; } #help{ font-size:12px; line-height:1.35; min-height:0; }
 }
 @media (orientation: landscape) and (min-width: 560px) and (max-width: 899px){
   .top{ gap:8px; } .top #line{ padding:0 7px; } .top #line span{ display:none; }   /* a narrow side column: the line toggle is icon only so the three toggles and Quit share one row */
@@ -179,7 +180,7 @@ button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
   .top{ padding:10px 16px 4px; } .top h1{ font-size:20px; } .top h1 small{ font-size:12px; }
   #ofHud{ margin:6px 16px 0 8px; padding:8px 12px; } #ofHud .hud-rk span{ display:inline; } #ofHud .hud-pl{ font-size:12px; } .hud-sc b{ font-size:24px; }
   .bottom{ align-content:center; padding:10px 16px 12px 8px; gap:14px; } #app.home .bottom{ align-content:start; }
-  .b{ height:66px; font-size:22px; border-radius:16px; } .b.start{ height:58px; } #help{ font-size:15px; line-height:1.45; } #msg b{ font-size:24px; } #msg span{ font-size:14px; }
+  .b{ height:66px; font-size:22px; border-radius:16px; } #home .b{ height:56px; font-size:20px; } #help{ font-size:15px; line-height:1.45; } #msg b{ font-size:24px; } #msg span{ font-size:14px; }
   .lbl{ font-size:16px; line-height:30px; padding:0 16px; }
 }
 </style>
