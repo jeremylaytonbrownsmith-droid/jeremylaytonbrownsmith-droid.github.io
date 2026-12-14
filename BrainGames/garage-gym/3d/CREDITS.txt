@@ -19,6 +19,24 @@ scalp, lips, brows and eyelids and skinmask2.png the stubble, nostrils and
 lip line, both in the body's UV space, drawn by tools/mask.py from a
 position map of the head.
 
+Pro look (v150, behind ?pro=1 or ?pro=one)
+------------------------------------------
+pro/ holds the hair, brow and lash meshes and their strand textures, the
+skin detail maps and the knit height map of the trial pro look. Hair
+(short01, short02, short04, afro01), eyebrows (eyebrow001), eyelashes
+(eyelashes01) and the skin detail (young caucasian male, young african
+male) come from the MakeHuman system assets pack, which states in every
+material and clothes file that it was explicitly released as CC0 in
+September 2020 (https://files.makehumancommunity.org/asset_packs/
+makehuman_system_assets/makehuman_system_assets_cc0.zip). The knit map is
+drawn by tools/pro_tex.py. Rebuild, from a folder holding the pack's files
+under sys/ and the two repositories as for the bodies:
+  node tools/pro.mjs m out/pro
+  python3 -I tools/pro_tex.py out/pro
+pro.mjs fits each mesh to the body with the pack's .mhclo fitting data,
+carries the face morphs across and borrows the body's skin weights, so the
+hair rides the same 53-joint skeleton.
+
 Motion data
 -----------
 motion.js holds the falls, the dive, the stumble and the get-ups of the
