@@ -19,4 +19,21 @@ scalp, lips, brows and eyelids and skinmask2.png the stubble, nostrils and
 lip line, both in the body's UV space, drawn by tools/mask.py from a
 position map of the head.
 
+Motion data
+-----------
+motion.js holds the falls, the dive, the stumble and the get-ups of the
+Referee Simulator, cut from the CMU Graphics Lab Motion Capture Database
+(http://mocap.cs.cmu.edu). The data used in this project was obtained from
+mocap.cs.cmu.edu. The database was created with funding from NSF
+EIA-0196217. Its terms: free for use in research projects, may be included
+in commercially sold products, may not be resold directly, even in converted
+form. Takes used: 90_18 (rug-pull fall, backwards), 90_16 (fall on the face),
+104_13 (stumbling walk), 140_02 (get up, face down), 140_03 (get up from the
+side), 139_18 (get up from the back). The file is rebuilt by tools/mocap.py
+(Python, numpy) from the ASF/AMC trials placed in one folder as
+<subject>_<trial>.amc with <subject>.asf, for example
+  python3 -I tools/mocap.py /path/to/cmu_raw motion.js
+Each clip is retargeted to the rig's leg length, resampled to 30 frames a
+second and stored as joint positions relative to the pelvis.
+
 Three.js is loaded from the jsDelivr CDN under the MIT licence.
