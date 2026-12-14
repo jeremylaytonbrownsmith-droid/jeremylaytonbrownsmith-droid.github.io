@@ -163,6 +163,10 @@ button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
 }
 .key{ display:inline-flex; gap:10px; align-items:center; font-size:12px; margin-top:4px; } .key i{ display:inline-block; width:16px; height:3px; margin-right:4px; vertical-align:middle; border-radius:2px; } .key .k1{ background:#5ea0ff; } .key .k2{ background:#ffd21a; } .key .k3{ background:#fff; }
 #bot{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+/* the call (v149): the decision on the top row, the card under it */
+#bot.call{ grid-template-columns:1fr; gap:6px; } #bot .row4{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; } #bot .row3{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+#bot.call .b{ height:46px; font-size:16px; border-radius:12px; } .b.pen{ background:#2a63c9; } .b.dive{ background:#7d55c9; } .b.none{ background:#3a4150; } .b.sel{ box-shadow:inset 0 0 0 3px #fff; }
+.stats.four{ grid-template-columns:repeat(4,1fr); gap:6px; }
 .b{ appearance:none; border:0; border-radius:14px; height:52px; font:700 18px/1.1 Oswald, Impact, sans-serif; letter-spacing:.04em; color:#fff; background:var(--panel); display:flex; flex-direction:column; align-items:center; justify-content:center; }
 .b small{ display:block; font:700 10px Inter, sans-serif; letter-spacing:.08em; text-transform:uppercase; opacity:.85; margin-top:2px; }
 .b:disabled{ opacity:.35; } .b.flag{ background:#e0362c; } .b.on{ background:#1f9d55; } .b.go{ background:var(--yellow); color:#111; } .b.ghost{ background:rgba(255,255,255,.08); box-shadow:inset 0 0 0 1px rgba(255,255,255,.2); }   /* an inset ring, not a border, so a ghost button flexes to the same width as its neighbour */
@@ -188,7 +192,7 @@ button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
   .top{ padding:10px 16px 4px; } .top h1{ font-size:20px; } .top h1 small{ font-size:12px; }
   #ofHud{ margin:6px 16px 0 8px; padding:8px 12px; } #ofHud .hud-rk span{ display:inline; } #ofHud .hud-pl{ font-size:12px; } .hud-sc b{ font-size:24px; }
   .bottom{ align-content:center; padding:10px 16px 12px 8px; gap:14px; } #app.home .bottom{ align-content:start; }
-  .b{ height:66px; font-size:22px; border-radius:16px; } #home .b{ height:56px; font-size:20px; } #help{ font-size:15px; line-height:1.45; } #msg b{ font-size:24px; } #msg span{ font-size:14px; }
+  .b{ height:66px; font-size:22px; border-radius:16px; } #home .b{ height:56px; font-size:20px; } #bot.call .b{ height:58px; font-size:19px; } #help{ font-size:15px; line-height:1.45; } #msg b{ font-size:24px; } #msg span{ font-size:14px; }
   .lbl{ font-size:16px; line-height:30px; padding:0 16px; }
 }
 </style>
