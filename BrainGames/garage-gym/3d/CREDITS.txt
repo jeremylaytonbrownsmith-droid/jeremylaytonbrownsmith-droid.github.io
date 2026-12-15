@@ -58,3 +58,11 @@ second and stored as joint positions relative to the pelvis; a stride cycle
 is one loop of 36 frames, in place, taken along the runner's heading.
 
 Three.js is loaded from the jsDelivr CDN under the MIT licence.
+
+Grass (v157)
+------------
+grass_detail.jpg is the close-up turf on the pitch. It is made from an image
+generated for this app with Canva's AI image generator (December 2026) and
+used under Canva's terms. 3d/tools/grass_tile.py turned it into the tile:
+luminance only, slow shading flattened, made seamless, contrast set, and
+stored as a multiply factor halved (mean 1).

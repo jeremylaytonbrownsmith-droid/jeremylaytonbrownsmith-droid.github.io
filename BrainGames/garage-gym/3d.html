@@ -159,7 +159,7 @@ button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
 .b small{ display:block; font:700 10px Inter, sans-serif; letter-spacing:.08em; text-transform:uppercase; opacity:.85; margin-top:2px; }
 .b:disabled{ opacity:.35; } .b.flag{ background:#e0362c; } .b.on{ background:#1f9d55; } .b.go{ background:var(--yellow); color:#111; } .b.ghost{ background:rgba(255,255,255,.08); box-shadow:inset 0 0 0 1px rgba(255,255,255,.2); }   /* an inset ring, not a border, so a ghost button flexes to the same width as its neighbour */
 .b.start{ background:var(--red); }   /* every action button on the home panel shares the .b size (v141) */
-.rep{ grid-column:1/-1; background:none; border:0; color:var(--muted); font:500 13px Inter, sans-serif; text-decoration:underline; text-underline-offset:3px; padding:4px; } .rep:disabled{ text-decoration:none; opacity:.8; }
+.rep{ grid-column:1/-1; background:none; border:0; color:var(--muted); font:500 13px Inter, sans-serif; text-decoration:underline; text-underline-offset:3px; padding:4px; } .rep:disabled{ text-decoration:none; opacity:.9; } .rep b{ color:#fff; font-weight:700; letter-spacing:.04em; -webkit-user-select:all; user-select:all; }
 #again{ position:absolute; right:10px; bottom:10px; z-index:4; background:rgba(10,12,16,.72); backdrop-filter:blur(4px); border:1px solid rgba(255,255,255,.3); color:#fff; border-radius:999px; padding:7px 14px; font:700 13px Inter, sans-serif; transition:opacity .2s; } #again:disabled{ opacity:.3; } #again[hidden]{ display:none; }
 #ctl{ display:grid; gap:8px; }
 /* landscape: the field takes about two thirds of the width, the controls sit beside it */
