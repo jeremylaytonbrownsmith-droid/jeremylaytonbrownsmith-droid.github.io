@@ -81,7 +81,7 @@ button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
 .ic{ width:1em; height:1em; } .rbadge{ flex:none; filter:drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
 /* the picture */
 #view{ grid-area:view; position:relative; background:#000; overflow:hidden; border-radius:14px; margin:0 8px; min-height:180px; }
-#gl{ display:block; position:absolute; inset:0; width:100%; height:100%; }
+#gl{ display:block; position:absolute; inset:0; width:100%; height:100%; transition:opacity .35s; } #gl.fade{ opacity:0; }
 #view::before{ content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 58%, rgba(0,0,0,.38) 100%); }
 #hud{ position:absolute; left:10px; top:10px; display:flex; height:20px; font:700 11px/20px Oswald, Impact, sans-serif; color:#fff; overflow:hidden; border-radius:3px; }
 /* v161: the clip's number, top right on every clip, so a screenshot or a report can name it */
