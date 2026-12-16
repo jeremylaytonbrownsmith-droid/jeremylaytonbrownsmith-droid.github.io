@@ -84,6 +84,8 @@ button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
 #gl{ display:block; position:absolute; inset:0; width:100%; height:100%; }
 #view::before{ content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 58%, rgba(0,0,0,.38) 100%); }
 #hud{ position:absolute; left:10px; top:10px; display:flex; height:20px; font:700 11px/20px Oswald, Impact, sans-serif; color:#fff; overflow:hidden; border-radius:3px; }
+/* v161: the clip's number, top right on every clip, so a screenshot or a report can name it */
+#clipno{ position:absolute; right:10px; top:10px; height:20px; padding:0 7px; font:700 11px/20px Oswald, Impact, sans-serif; letter-spacing:.05em; color:#e9edf3; background:rgba(13,16,23,.82); border-radius:3px; pointer-events:none; } #clipno:empty{ display:none; }
 #hud span{ padding:0 7px; } #hud .live{ background:#0d1017; color:#ff5a4a; } #hud .tm{ background:rgba(240,242,246,.95); color:#111; } #hud .sc{ background:#1b2130; } #hud .clk{ background:#0d1017; } #hud i{ display:block; width:4px; }
 #msg{ position:absolute; left:12px; right:12px; top:40px; display:none; flex-direction:column; gap:2px; padding:10px 14px; border-radius:12px; background:rgba(10,12,16,.84); backdrop-filter:blur(4px); border:1px solid var(--line); pointer-events:none; transition:opacity .2s; }
 #msg.show{ display:flex; animation:msgin .5s cubic-bezier(.2,1.3,.4,1); } #msg.hide{ opacity:0; }
@@ -202,7 +204,7 @@ button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
 <div id="app" class="home">
   <div class="top"><h1 id="title">REFEREE <span style="color:var(--yellow)">SIMULATOR</span><small id="sub">The referee's eyes: fouls, cards, DOGSO</small></h1><div class="tg"><button class="tgb" id="snd" aria-label="Sound" title="Sound"></button><button class="tgb" id="gfx" aria-label="Picture settings" title="Picture settings"></button></div><button class="tb" id="x" aria-label="Close">✕ Quit set</button></div>
   <div id="ofHud"></div>
-  <div id="view"><canvas id="gl"></canvas><div id="hud"></div><div id="msg"></div><div id="ov"></div><div id="dim"></div><canvas id="fx"></canvas><div id="goal" class="goalb"></div><div id="wipe" class="wipe"><span>REPLAY</span></div><div id="note" class="note"></div><div id="sum" hidden></div><div id="gfxs" hidden></div><div id="loading" hidden>Loading…</div><button id="again" hidden disabled>↺ Watch again</button><div id="cardup"></div></div>
+  <div id="view"><canvas id="gl"></canvas><div id="hud"></div><div id="clipno"></div><div id="msg"></div><div id="ov"></div><div id="dim"></div><canvas id="fx"></canvas><div id="goal" class="goalb"></div><div id="wipe" class="wipe"><span>REPLAY</span></div><div id="note" class="note"></div><div id="sum" hidden></div><div id="gfxs" hidden></div><div id="loading" hidden>Loading…</div><button id="again" hidden disabled>↺ Watch again</button><div id="cardup"></div></div>
   <div class="bottom">
     <div id="home"></div>
     <div id="ctl"><p id="help"></p><div id="bot"></div></div>
