@@ -1,5 +1,5 @@
 // Garage Gym offline cache. Network first so updates show up, cache as fallback.
-const CACHE = 'garage-gym-v226';
+const CACHE = 'garage-gym-v227';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './3d.html', './3d/engine.js', './3d/app.js', './ref.html', './3d/ref-engine.js', './3d/ref-app.js'];
 /* v216: the trainers' models and pictures (5.6 MB). Not part of the install, so the install stays small and sure. The app page asks for them
    once it has opened ('warm'); they are fetched one by one and each is kept as it arrives. A phone that opened the app once then opens a trainer
